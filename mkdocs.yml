@@ -21,8 +21,9 @@ nav:
     - 6. Altium: altium.md
   - Soldadura:
     - 7. Soldaduras - Técnicas y Resultados: soldadura.md
+  - Proyecto Final:
+    - 8. Proyecto Final - Volante Gamer: proyecto_final.md
   - Referencias: recursos.md
-
 theme:
   name: material
   logo: img/logo.jpg
