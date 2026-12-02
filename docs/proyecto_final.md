@@ -529,6 +529,8 @@ void loop() {
 
 **3. Pruébalo como control en Windows.** Abre `joy.cpl` (Panel de control de dispositivos de juego) y verifica que el giro mueva el eje y que cada botón SW1–SW6 encienda su número de botón (1–6). Esa es la prueba que confirma que el orden de los botones quedó bien.
 
+**4. Pruébalo en un juego real.** En el celular, abre un juego de carreras y maneja con el volante: el auto debe girar con el potenciómetro y los botones deben responder. La foto y el video al final de este paso muestran el volante en uso.
+
 | Prueba | Resultado | Evidencia |
 | :--- | :--- | :--- |
 | Compilación en Arduino IDE | Sin errores: 656,228 bytes (50%) de programa y 38,524 bytes (11%) de memoria dinámica | — |
@@ -537,6 +539,7 @@ void loop() {
 | OLED | Muestra el giro, el estado del BT y el último botón; texto derecho (corregido con `setRotation(2)`) | Figuras 8.35–8.39 |
 | Botones | La OLED muestra el nombre del último botón presionado (LAT IZQ, LAT DER, A, B, X, Y) | Figuras 8.37, 8.38 y 8.39 |
 | Giro | La OLED muestra el valor de giro (en las fotos, −32767 a tope a la izquierda) | Figuras 8.35 y 8.36 |
+| Juego en el celular | El auto gira con el volante y los botones responden | Figura 8.41 y video |
 
 ![Placa encendida y conectada por Bluetooth](img/imagenes_proyecto_final/Imagen1.jpg)
 *Figura 8.35: Placa encendida y conectada por Bluetooth: LED verde encendido y OLED con "BT: conectado".*
@@ -556,6 +559,12 @@ void loop() {
 ![Volante Juan vinculado en el Bluetooth del celular](img/imagenes_proyecto_final/Imagen6.jpg)
 *Figura 8.40: "Volante Juan" vinculado en el Bluetooth del celular.*
 
+![El volante en uso, jugando en el celular](img/imagenes_proyecto_final/Volante_jugando_celular.jpg)
+*Figura 8.41: El volante en uso, jugando una carrera en el celular: el auto va a 212 km/h y el LED verde confirma que sigue conectado por Bluetooth.*
+
+<video controls width="100%" src="img/imagenes_proyecto_final/Volante_jugando.mp4"></video>
+*Video: el volante en uso, jugando una carrera en el celular (50 s).*
+
 !!! warning "Pruebas pendientes"
     * **Prueba en `joy.cpl` (Windows):** confirmar que cada botón SW1–SW6 enciende su número de botón (1–6) en el gamepad. El orden SW → botón es el del esquemático de Altium (Paso 1); la prueba en `joy.cpl` es la que confirma el número de cada botón.
     * **Documentación del potenciómetro:** calibración y pruebas de giro detalladas (se agregarán después).
@@ -574,11 +583,14 @@ Todo lo necesario para replicar el proyecto:
 
 ## Conclusiones y trabajo futuro
 
-El volante funciona de extremo a extremo: el esquemático se hizo y se validó en Altium Designer, el layout pasó el DRC con 0 errores, la placa se manufacturó en JLCPCB, los componentes se soldaron y verificaron con multímetro, el firmware compiló sin errores y las pruebas muestran el volante conectado por Bluetooth, con la OLED, los botones y los LEDs funcionando como se diseñaron. Las prácticas de KiCad y MonoFab de la materia sirvieron para aprender el proceso; el volante en sí se construyó todo en Altium.
+El volante funciona de extremo a extremo: el esquemático se hizo y se validó en Altium Designer, el layout pasó el DRC con 0 errores, la placa se manufacturó en JLCPCB, los componentes se soldaron y verificaron con multímetro, el firmware compiló sin errores y las pruebas muestran el volante conectado por Bluetooth, con la OLED, los botones y los LEDs funcionando como se diseñaron, y el volante ya se probó jugando una carrera en el celular. Las prácticas de KiCad y MonoFab de la materia sirvieron para aprender el proceso; el volante en sí se construyó todo en Altium.
+
+![El volante terminado, en uso](img/imagenes_proyecto_final/Volante_en_uso.jpg)
+*Figura 8.42: El volante terminado, en uso: se agarra con las dos manos como un control, con el LED verde encendido, mientras el juego corre en el celular.*
 
 **Trabajo futuro:**
 
-* Prueba en `joy.cpl` y en un juego, para validar el volante como control.
+* Prueba en `joy.cpl` (Windows), para confirmar el número de cada botón en el gamepad.
 * Documentar el potenciómetro: calibración y pruebas de giro.
 * Fijar el potenciómetro al aro del volante (por ahora está suelto, conectado con cables).
 * Diseñar e imprimir en 3D la carcasa del volante (por ahora la placa está sin carcasa).
