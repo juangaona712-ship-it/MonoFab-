@@ -298,6 +298,9 @@ Limpia, suelda en orden, limpia otra vez y verifica. La técnica es soldadura TH
 
 **4. Compila y sube.** Al compilar debe salir sin errores: en este proyecto el sketch usó 656,228 bytes (50%) de programa y 38,524 bytes (11%) de memoria dinámica.
 
+![Arduino IDE con el código cargado](img/imagenes_proyecto_final/Arduino_IDE_carga.png)
+*Figura 8.34: Arduino IDE 2.3.11 con la placa DOIT ESP32 DEVKIT V1 y el código del volante: la salida confirma que el .bin se escribió y se verificó en la flash ("Hash of data verified").*
+
 ### Cómo funciona el código
 
 * **Giro:** lectura analógica de 12 bits (0–4095) del potenciómetro en GPIO 34, con suavizado; el valor se mapea a −32767…32767 y se envía como *steering* del gamepad, con una zona muerta de 400 alrededor del centro.
@@ -529,29 +532,29 @@ void loop() {
 | Prueba | Resultado | Evidencia |
 | :--- | :--- | :--- |
 | Compilación en Arduino IDE | Sin errores: 656,228 bytes (50%) de programa y 38,524 bytes (11%) de memoria dinámica | — |
-| Emparejamiento Bluetooth | "Volante Juan" aparece en el celular y se vincula | Figura 8.34 |
-| LED de estado | Verde = conectado; rojo = esperando conexión | Figuras 8.34 y 8.35 |
-| OLED | Muestra el giro, el estado del BT y el último botón; texto derecho (corregido con `setRotation(2)`) | Figuras 8.34–8.38 |
-| Botones | La OLED muestra el nombre del último botón presionado (LAT IZQ, LAT DER, A, B, X, Y) | Figuras 8.36, 8.37 y 8.38 |
-| Giro | La OLED muestra el valor de giro (en las fotos, −32767 a tope a la izquierda) | Figuras 8.34 y 8.35 |
+| Emparejamiento Bluetooth | "Volante Juan" aparece en el celular y se vincula | Figura 8.35 |
+| LED de estado | Verde = conectado; rojo = esperando conexión | Figuras 8.35 y 8.36 |
+| OLED | Muestra el giro, el estado del BT y el último botón; texto derecho (corregido con `setRotation(2)`) | Figuras 8.35–8.39 |
+| Botones | La OLED muestra el nombre del último botón presionado (LAT IZQ, LAT DER, A, B, X, Y) | Figuras 8.37, 8.38 y 8.39 |
+| Giro | La OLED muestra el valor de giro (en las fotos, −32767 a tope a la izquierda) | Figuras 8.35 y 8.36 |
 
 ![Placa encendida y conectada por Bluetooth](img/imagenes_proyecto_final/Imagen1.jpg)
-*Figura 8.34: Placa encendida y conectada por Bluetooth: LED verde encendido y OLED con "BT: conectado".*
+*Figura 8.35: Placa encendida y conectada por Bluetooth: LED verde encendido y OLED con "BT: conectado".*
 
 ![LED rojo, sin conexión Bluetooth](img/imagenes_proyecto_final/Imagen2.jpg)
-*Figura 8.35: Sin conexión, el LED rojo está encendido y la OLED muestra "BT: esperando...".*
+*Figura 8.36: Sin conexión, el LED rojo está encendido y la OLED muestra "BT: esperando...".*
 
 ![La OLED muestra el último botón presionado: A](img/imagenes_proyecto_final/Imagen3.jpg)
-*Figura 8.36: La OLED muestra el nombre del último botón presionado (en la foto: A).*
+*Figura 8.37: La OLED muestra el nombre del último botón presionado (en la foto: A).*
 
 ![La OLED muestra el último botón presionado: B](img/imagenes_proyecto_final/Imagen4.jpg)
-*Figura 8.37: La OLED muestra el nombre del último botón presionado (en la foto: B).*
+*Figura 8.38: La OLED muestra el nombre del último botón presionado (en la foto: B).*
 
 ![La OLED muestra el último botón presionado: Y](img/imagenes_proyecto_final/Imagen5.jpg)
-*Figura 8.38: La OLED muestra el nombre del último botón presionado (en la foto: Y).*
+*Figura 8.39: La OLED muestra el nombre del último botón presionado (en la foto: Y).*
 
 ![Volante Juan vinculado en el Bluetooth del celular](img/imagenes_proyecto_final/Imagen6.jpg)
-*Figura 8.39: "Volante Juan" vinculado en el Bluetooth del celular.*
+*Figura 8.40: "Volante Juan" vinculado en el Bluetooth del celular.*
 
 !!! warning "Pruebas pendientes"
     * **Prueba en `joy.cpl` (Windows):** confirmar que cada botón SW1–SW6 enciende su número de botón (1–6) en el gamepad. El orden SW → botón es el del esquemático de Altium (Paso 1); la prueba en `joy.cpl` es la que confirma el número de cada botón.
@@ -578,3 +581,4 @@ El volante funciona de extremo a extremo: el esquemático se hizo y se validó e
 * Prueba en `joy.cpl` y en un juego, para validar el volante como control.
 * Documentar el potenciómetro: calibración y pruebas de giro.
 * Fijar el potenciómetro al aro del volante (por ahora está suelto, conectado con cables).
+* Diseñar e imprimir en 3D la carcasa del volante (por ahora la placa está sin carcasa).
