@@ -71,7 +71,15 @@ Desde la concepción lógica del diagrama eléctrico, pasando por la simulación
 
     [Ver documentación ➔](soldadura.md)
 
--   📚 **[8. Referencias y Recursos](recursos.md)**
+-   🎮 **[8. Proyecto Final - Volante Gamer](proyecto_final.md)**
+
+    ---
+
+    El volante gamer completo con ESP32: PCB diseñada en Altium, soldadura de componentes, firmware en Arduino y pruebas de funcionamiento por Bluetooth.
+
+    [Ver documentación ➔](proyecto_final.md)
+
+-   📚 **[9. Referencias y Recursos](recursos.md)**
 
     ---
     
