@@ -16,9 +16,18 @@ Un volante gamer inalámbrico para jugar en PC o celular, sin cables:
 
 Proyecto de Juan Manuel Gaona Serrano, documentado en el sitio del equipo **KiCad Squad** para la materia de **Producción Electrónica** (IBERO Puebla).
 
+![Croquis del volante, frente y reverso](img/imagenes_gemini/Croquis_volante.jpg)
+*Figura 8.1: Croquis del volante, frente y reverso: el plano de cómo se quería el volante antes de diseñarlo en Altium.*
+
+![Prototipo en protoboard](img/imagenes_gemini/Protoboard_prototipo.jpg)
+*Figura 8.2: Prototipo en protoboard con los 6 botones y el módulo de energía, antes de pasar a la PCB.*
+
 ### Por qué construirlo en vez de comprarlo
 
-Nos gusta jugar videojuegos y queríamos un volante para jugar con más inmersión, pero los volantes convencionales son muy caros: un volante comercial como el Logitech G29 Driving Force ronda los $4,500–$6,500 MXN en tiendas mexicanas (precio de lista de hasta $7,999 MXN; precios consultados en diciembre de 2026, varían según la tienda y las ofertas). En lugar de comprar uno, lo construimos con lo que aprendimos en Producción Electrónica: diseñar la PCB en Altium, mandarla a fabricar, soldar los componentes y programar el firmware en el ESP32.
+Nos gusta jugar videojuegos y queríamos un volante para jugar con más inmersión, pero los volantes convencionales son muy caros: un volante comercial como el Logitech G29 Driving Force o el G920 ronda los $4,500–$6,500 MXN en tiendas mexicanas (precio de lista de hasta $7,999 MXN; en Amazon, el G920 estaba en $4,483 con 44% de descuento en diciembre de 2026). En lugar de comprar uno, lo construimos con lo que aprendimos en Producción Electrónica: diseñar la PCB en Altium, mandarla a fabricar, soldar los componentes y programar el firmware en el ESP32.
+
+![El Logitech G920 en Amazon](img/imagenes_proyecto_final/Logitech_G920_Amazon.png)
+*Figura 8.3: El Logitech G920 Driving Force en Amazon: $4,483 MXN (44% de descuento sobre su precio de lista de $7,999), con pedales y Force Feedback. Por eso lo construimos en vez de comprarlo.*
 
 !!! note "Antes de empezar: lo que fue práctica y lo que fue el volante"
     En la materia primero practicamos con **KiCad** y fresamos una plaquita chiquita en la **MonoFab SRM-20** para aprender el proceso. El volante en sí **no se fresó en la MonoFab** y tampoco se usaron **Mods CE** ni **Multisim** para hacerlo: su esquemático y su PCB se hicieron **todo en Altium Designer** y la placa se mandó a fabricar a **JLCPCB**. Este tutorial sigue el camino real del volante.
@@ -51,6 +60,12 @@ Nos gusta jugar videojuegos y queríamos un volante para jugar con más inmersi�
 | Bornera de tornillo 2 pines | Entrada de alimentación 5 V – 9 V | 1 | |
 | PCB 2 capas | Diseñada en Altium Designer, manufacturada en JLCPCB | 1 | Ver el Paso 2 |
 
+![Componentes físicos del volante](img/imagenes_gemini/Componentes_fisicos.jpg)
+*Figura 8.4: Componentes del volante: pantalla OLED, LED, resistencia y botón.*
+
+![La OLED y el potenciómetro](img/imagenes_gemini/OLED_y_potenciometro.jpg)
+*Figura 8.5: La pantalla OLED y el potenciómetro, los dos componentes que faltaban.*
+
 !!! note "Dónde se compró cada cosa"
     Los componentes se compraron en **Mercado Libre** y la placa final se mandó a manufacturar a **JLCPCB** con los archivos Gerber generados en Altium Designer (ver el Paso 3).
 
@@ -64,6 +79,12 @@ El esquemático es el mapa lógico del circuito: aquí defines qué se conecta c
 
 **2. Busca los componentes reales.** En el panel **Components** / **Manufacturer Part Search** importa: el módulo **ESP32**, los pulsadores tipo Omron para los mandos, el diodo **1N4007**, los headers para la OLED y las resistencias limitadoras. Al elegir cada componente, verifica que tenga su **footprint** y su modelo 3D: así la transición al 3D sale limpia.
 
+![Búsqueda de componentes en Altium](img/imagenes_gemini/Altium_busqueda_componentes.png)
+*Figura 8.6: Búsqueda de componentes en Altium (Manufacturer Part Search): así se eligieron los conectores y la pantalla OLED.*
+
+![OLED Adafruit 938 en Altium](img/imagenes_gemini/Altium_OLED_Adafruit_938.png)
+*Figura 8.7: La pantalla OLED Adafruit 938 seleccionada en Altium.*
+
 **3. Coloca los bloques del circuito.** Arrastra los símbolos al lienzo (`.SchDoc`):
 
 * **J1 y J2:** los dos headers de 15 pines del módulo ESP32 (pines izq. y der.).
@@ -73,8 +94,11 @@ El esquemático es el mapa lógico del circuito: aquí defines qué se conecta c
 * **DS1 (verde) y DS2 (rojo):** los LEDs de estado, cada uno con su resistencia en serie de 330 Ω (R1 y R2) a GND.
 * **D1 y J3:** el diodo 1N4007 con la bornera de tornillo de alimentación (5 V – 9 V).
 
+![Botón B3F-4000 en Altium](img/imagenes_gemini/Altium_B3F-4000.png)
+*Figura 8.8: El pulsador Omron B3F-4000 (12×12 mm) en Altium, el footprint que se usó para los 6 botones.*
+
 ![Esquemático del volante en Altium Designer](img/imagenes_proyecto_final/Esquematico_Altium.png)
-*Figura 8.1: Esquemático completo del volante en Altium: headers J1/J2 del ESP32, OLED (J4), potenciómetro (J5), los 6 botones SW1–SW6, LEDs DS1/DS2 con R1/R2 de 330 Ω y el diodo 1N4007 con la bornera J3.*
+*Figura 8.9: Esquemático completo del volante en Altium: headers J1/J2 del ESP32, OLED (J4), potenciómetro (J5), los 6 botones SW1–SW6, LEDs DS1/DS2 con R1/R2 de 330 Ω y el diodo 1N4007 con la bornera J3.*
 
 **4. Cablea con net labels.** Pon los puertos **GND** y **VCC (3.3V)** y usa **Net Label** (`Ctrl + W`) para las señales, con estos nombres:
 
@@ -92,7 +116,19 @@ El esquemático es el mapa lógico del circuito: aquí defines qué se conecta c
 
 Así evitas saturar el plano de líneas. En los pines que no se usan, pon la marca **Generic No ERC** (la "X" roja) para que no salgan falsas alarmas.
 
+![Esquemático con Net Labels y No ERC](img/imagenes_gemini/Esquematico_Net_Labels.png)
+*Figura 8.10: El esquemático con las tiras del ESP32, los Net Labels y las marcas No ERC en los pines sin usar.*
+
+![Conector J4 de la OLED](img/imagenes_gemini/Altium_J4_OLED.png)
+*Figura 8.11: Conector J4 de la OLED en Altium: GND, 3.3V, D22 (SCL) y D21 (SDA).*
+
+![Conector J5 del potenciómetro](img/imagenes_gemini/Altium_J5_potenciometro.png)
+*Figura 8.12: Conector J5 del potenciómetro en Altium: 3.3V, D34 (wiper) y GND.*
+
 **5. Valida el esquemático.** Ve a `Project > Validate PCB Project...`: si el panel *Messages* no arroja errores, el circuito está listo para pasar a la placa.
+
+!!! tip "Descarga aquí el proyecto"
+    El proyecto completo de Altium de este volante está para descargar: [Proyecto_Altium_Volante_Gamer.zip](recursos/archivos/Proyecto_Altium_Volante_Gamer.zip). Trae el esquemático, la PCB, los archivos Gerber, el BOM y el reporte del DRC. Ábrelo en Altium Designer y sigue los pasos con los archivos reales.
 
 **Resultado de este paso:** el esquemático validado del volante, con todas sus redes nombradas, listo para convertirse en placa física.
 
@@ -107,22 +143,31 @@ Ahora traduces el circuito lógico a su forma física: dónde va cada componente
 **2. Enruta a 0.4 mm, en dos capas.** Con la herramienta de enrutado interactivo (`Ctrl + W`) ajusta el ancho de pista a **0.4 mm** para las señales. La placa tiene dos capas: **Top Layer** (rojo) y **Bottom Layer** (azul); cambia de capa con vías para evitar cruces. Cambios de dirección siempre a **45°**, nunca a 90°. Para tramos complejos puedes usar `Route > Auto Route > All...`.
 
 ![Layout de la PCB del volante en Altium](img/imagenes_proyecto_final/Layout_Altium.png)
-*Figura 8.2: Layout de la placa en Altium (vista Top Layer): los 6 botones SW1–SW6, los LEDs DS1/DS2 con sus resistencias, el header J4 de la OLED y la serigrafía "JuanMa".*
+*Figura 8.13: Layout de la placa en Altium (vista Top Layer): los 6 botones SW1–SW6, los LEDs DS1/DS2 con sus resistencias, el header J4 de la OLED y la serigrafía "JuanMa".*
 
 **3. Define el contorno, los agujeros y el plano de tierra.** En la capa **Mechanical 1** traza el contorno octagonal de la placa. En cada esquina coloca un pad con agujero de **3.2 mm** para tornillería M3, con la casilla **Plated** desactivada (agujero no metalizado). Con **Polygon Pour** rellena las áreas libres con el plano de **GND** (activa *Remove Dead Copper* y ejecuta *Repour*). En **Top Overlay** agrega la leyenda **"JuanMa"** en la serigrafía.
 
+![Contorno y capas de la PCB](img/imagenes_gemini/PCB_contorno_capas.png)
+*Figura 8.14: El contorno de la placa en Altium y en qué capa va cada cosa.*
+
+![Agujeros para tornillos](img/imagenes_gemini/PCB_agujeros_tornillos.png)
+*Figura 8.15: Los agujeros para tornillos en la PCB y en qué capa se ponen.*
+
 ![Vista 3D de la PCB del volante](img/imagenes_proyecto_final/Vista3D_Altium.png)
-*Figura 8.3: Modelo 3D de la placa: los botones SW1–SW6 ya colocados, los LEDs DS1 (verde) y DS2 (rojo) y el header J4 de la OLED. El verde es el color de la máscara de soldadura; el layout se ve rojo porque es la vista de la capa Top.*
+*Figura 8.16: Modelo 3D de la placa: los botones SW1–SW6 ya colocados, los LEDs DS1 (verde) y DS2 (rojo) y el header J4 de la OLED. El verde es el color de la máscara de soldadura; el layout se ve rojo porque es la vista de la capa Top.*
 
 **4. Verifica con el DRC y el visor 3D.** En `Tools > Design Rule Check...` pulsa **Run Design Rule Check**: el resultado debe ser **0 errores**. Pulsa la tecla **3** para ver el modelo 3D y comprobar la alineación de componentes y la serigrafía (tecla **2** para volver a 2D).
 
 ![DRC con 0 errores](img/imagenes_altium/Imagen26.png)
-*Figura 8.4: Panel Messages confirmando la verificación DRC sin errores.*
+*Figura 8.17: Panel Messages confirmando la verificación DRC sin errores.*
+
+![La PCB en Altium sin errores](img/imagenes_gemini/PCB_sin_errores.png)
+*Figura 8.18: La PCB en Altium sin errores, lista para exportar los Gerber.*
 
 **5. Exporta los Gerber y el NC Drill.** Ve a `File > Fabrication Outputs > Gerber Files` e incluye: cobre Top (`.GTL`) y Bottom (`.GBL`), solder mask Top (`.GTS`) y Bottom (`.GBS`), silkscreen Top (`.GTO`) y Bottom (`.GBO`) y el perfil de la placa (`.GM`). Luego en `File > Fabrication Outputs > NC Drill Files` pon las unidades en **milímetros** y el formato **4:4**. Comprime todo lo de la carpeta `Project Outputs for...` en un solo `.ZIP`.
 
 ![Carpeta de salidas de fabricación](img/imagenes_altium/Imagen32.png)
-*Figura 8.5: Archivos Gerber y NC Drill generados, listos para empaquetar.*
+*Figura 8.19: Archivos Gerber y NC Drill generados, listos para empaquetar.*
 
 **Resultado de este paso:** un `.ZIP` con los Gerber y el NC Drill, listo para el fabricante.
 
@@ -132,9 +177,24 @@ Ahora traduces el circuito lógico a su forma física: dónde va cada componente
 
 **1. Sube el paquete a JLCPCB.** Entra a la plataforma de JLCPCB, crea una orden de PCB y carga el `.ZIP` con los Gerber y el NC Drill del Paso 2.
 
+![Pedido en JLCPCB](img/imagenes_gemini/JLCPCB_pedido.png)
+*Figura 8.20: La página de pedido de JLCPCB con el ZIP de Gerber cargado.*
+
 **2. Revisa los parámetros antes de pedir.** La placa es de **2 capas**, con pistas de señal de 0.4 mm y agujeros de montaje de 3.2 mm para tornillería M3. Confirma que el visor de Gerber de la plataforma muestre el contorno octagonal, los footprints de los botones SW1–SW6, los headers del ESP32 y de la OLED, y la serigrafía "JuanMa".
 
+![Archivos Gerber en JLCPCB](img/imagenes_gemini/JLCPCB_Gerber.png)
+*Figura 8.21: Los archivos Gerber que se suben a JLCPCB.*
+
+![Opciones de material de la PCB](img/imagenes_gemini/JLCPCB_material.png)
+*Figura 8.22: Opciones de material de la PCB en JLCPCB.*
+
+!!! tip "No olvides usar las reglas de diseño que te da JLCPCB"
+    Antes de mandar a fabricar, carga en Altium las reglas de diseño de JLCPCB, aquí las tienes para descargar: [JLCPCB.rul](recursos/archivos/JLCPCB.rul). Impórtalas en el editor de reglas (`Design > Rules`) y corre el DRC con ellas: así te avisa si alguna pista, separación o vía no cumple lo que el fabricante puede hacer.
+
 **3. Espera la placa y revísala al llegar.** Cuando llegue, revisa que no haya pistas cortadas, que los agujeros estén en su lugar y que la serigrafía se lea bien. Si algo no coincide con el diseño, no sueldes todavía: compara con el modelo 3D de Altium.
+
+![Marcas NC de las perforaciones](img/imagenes_gemini/JLCPCB_marcas_NC.png)
+*Figura 8.23: Las marcas NC de las perforaciones en el visor de Gerber de JLCPCB.*
 
 **Resultado de este paso:** la PCB verde del volante, lista para soldar.
 
@@ -143,6 +203,9 @@ Ahora traduces el circuito lógico a su forma física: dónde va cada componente
 ## Paso 4 — Conoce el mapeo de pines
 
 Antes de soldar o programar, esta es la tabla que manda: cada componente, a qué pin del ESP32 va y con qué nombre de red quedó en Altium. Guárdala a la mano, porque el código del Paso 6 usa exactamente estos números.
+
+![ESP32 DevKit de 30 pines](img/imagenes_gemini/ESP32_DevKit_30p.jpg)
+*Figura 8.24: El ESP32 DevKit de 30 pines que lleva el volante.*
 
 | Pin ESP32 | GPIO interno | Componente / Periférico | Pin en componente | Net Label (Altium) | Observaciones de conexión |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -161,6 +224,9 @@ Antes de soldar o programar, esta es la tabla que manda: cada componente, a qué
 | D27 | GPIO 27 | SW3, botón X (Xbox) | Terminal diagonal del push button | BTN_X | Entrada digital con pull-up; terminal opuesta a GND. |
 | D32 | GPIO 32 | SW6, botón Y (Xbox) | Terminal diagonal del push button | BTN_Y | Entrada digital con pull-up; terminal opuesta a GND. |
 
+![Pinout del ESP32 de 30 pines](img/imagenes_gemini/Pinout_ESP32_30p.jpg)
+*Figura 8.25: Diagrama pinout del ESP32 DOIT de 30 pines.*
+
 !!! warning "Ojo con el orden de los botones"
     El orden SW1–SW6 es el del esquemático de Altium (Paso 1): SW3 es el botón X (GPIO 27), SW4 es el botón A (GPIO 16) y SW5 es el botón B (GPIO 17). En el código, `BUTTON_PINS` está ordenado por función (lat. izq., lat. der., A, B, X, Y), no por número de SW, así que cada botón dispara su función correcta en el gamepad. Si al probar un botón enciende otro número en el gamepad, solo hay que cambiar los números en `BUTTON_PINS` en el código. Ningún botón usa el 21, el 22 (OLED) ni el 34 (potenciómetro).
 
@@ -177,17 +243,17 @@ Limpia, suelda en orden, limpia otra vez y verifica. La técnica es soldadura TH
 **3. Suelda los 6 botones Omron (SW1–SW6).** Cada botón va en su footprint: SW1 rojo (lateral izquierdo), SW2 blanco (lateral derecho) y SW3–SW6 amarillos (A, B, X, Y). Antes de soldar, prueba uno en seco: debe entrar sin forzarlo (5 mm entre agujeros del mismo lado, 12.5 mm de un lado al otro).
 
 ![Botones Omron soldados en la placa](img/imagenes_soldadura/Imagen4.png)
-*Figura 8.6: Los 6 botones ya soldados en sus footprints SW1–SW6.*
+*Figura 8.26: Los 6 botones ya soldados en sus footprints SW1–SW6.*
 
 **4. Suelda el diodo 1N4007 respetando la banda.** El diodo protege contra polaridad inversa: la banda debe quedar en el sentido que marca la serigrafía y el esquemático. Un diodo al revés deja el circuito sin protección.
 
 ![Diodo 1N4007 soldado, con la banda visible](img/imagenes_soldadura/Imagen5.png)
-*Figura 8.7: Diodo 1N4007 con la banda de orientación visible.*
+*Figura 8.27: Diodo 1N4007 con la banda de orientación visible.*
 
 **5. Suelda los headers de la OLED, los LEDs y las resistencias.** Los headers macho/hembra de la pantalla (GND, VCC, SCL, SDA), los dos LEDs con su resistencia en serie de 220 Ω / 330 Ω y los pines restantes siguiendo las redes D21, D22 y D34.
 
 ![Soldando la PCB del volante](img/imagenes_soldadura/Imagen2.png)
-*Figura 8.8: Soldadura through-hole paso a paso sobre la placa del volante.*
+*Figura 8.28: Soldadura through-hole paso a paso sobre la placa del volante.*
 
 **6. Si sale un puente, retrabaja con malla desoldadora.** Si dos pines vecinos quedan unidos por soldadura, apoya la malla sobre el puente, calienta con el cautín y la malla absorbe el exceso. No raspes la placa.
 
@@ -196,12 +262,12 @@ Limpia, suelda en orden, limpia otra vez y verifica. La técnica es soldadura TH
 **8. Verifica que cada unión se vea bien.** Una unión bien hecha se ve brillante, tiene forma de cono, cubre el pad y el pin, y no tiene puentes con el pin vecino.
 
 ![Unión brillante y cónica en primer plano](img/imagenes_soldadura/Imagen9.png)
-*Figura 8.9: Detalle de una unión bien hecha: brillante y cónica.*
+*Figura 8.29: Detalle de una unión bien hecha: brillante y cónica.*
 
 **9. Mide continuidad con el multímetro antes de conectar el ESP32.** Con la placa sin energizar, verifica cada red: GND, VCC 3.3V (sin corto a GND), D21, D22, D34, el diodo (conduce en un solo sentido), los botones (suenan solo al presionar) y los headers de la OLED (sin puentes entre pines vecinos).
 
 ![Prueba de continuidad con el multímetro](img/imagenes_soldadura/Imagen11.png)
-*Figura 8.10: Multímetro en modo continuidad midiendo en la placa del volante.*
+*Figura 8.30: Multímetro en modo continuidad midiendo en la placa del volante.*
 
 !!! warning "Antes de conectar la alimentación"
     No conectes el ESP32 ni la fuente hasta que la prueba de continuidad VCC - GND no dé corto. Un corto en alimentación puede dañar el módulo.
@@ -214,7 +280,19 @@ Limpia, suelda en orden, limpia otra vez y verifica. La técnica es soldadura TH
 
 **1. Instala las librerías.** En Arduino IDE ve al Library Manager e instala **ESP32-BLE-Gamepad**, **NimBLE-Arduino**, **Adafruit SSD1306** y **Adafruit GFX Library**.
 
+![Gestor de Librerías de Arduino](img/imagenes_gemini/Arduino_Gestor_Librerias_GFX.png)
+*Figura 8.31: El Gestor de Librerías de Arduino IDE instalando Adafruit GFX Library.*
+
+!!! tip "Si te sale el error de Adafruit_GFX.h"
+    Si al compilar te aparece `fatal error: Adafruit_GFX.h: No such file or directory`, es que falta instalar la librería: vuelve a este paso e instala **Adafruit GFX Library** (y **Adafruit SSD1306**).
+
+![Error Adafruit_GFX.h](img/imagenes_gemini/Arduino_error_Adafruit_GFX.png)
+*Figura 8.32: El error que sale al compilar si falta la librería Adafruit GFX.*
+
 **2. Selecciona la placa.** Elige la placa **ESP32 DEV KIT V1** (DOIT ESP32 DEVKIT V1) y el puerto al que conectaste el módulo.
+
+![DOIT ESP32 DEVKIT V1 en Arduino IDE](img/imagenes_gemini/Arduino_DOIT_DevKit.png)
+*Figura 8.33: La placa DOIT ESP32 DEVKIT V1 en la lista de Arduino IDE.*
 
 **3. Copia el código.** El archivo es [`Volante_BLE_con_botones.ino`](recursos/archivos/Volante_BLE_con_botones.ino) (también incluido en este paquete, en `docs/recursos/archivos/`).
 
@@ -451,33 +529,43 @@ void loop() {
 | Prueba | Resultado | Evidencia |
 | :--- | :--- | :--- |
 | Compilación en Arduino IDE | Sin errores: 656,228 bytes (50%) de programa y 38,524 bytes (11%) de memoria dinámica | — |
-| Emparejamiento Bluetooth | "Volante Juan" aparece en el celular y se vincula | Figura 8.11 |
-| LED de estado | Verde = conectado; rojo = esperando conexión | Figuras 8.11 y 8.12 |
-| OLED | Muestra el giro, el estado del BT y el último botón; texto derecho (corregido con `setRotation(2)`) | Figuras 8.11–8.15 |
-| Botones | La OLED muestra el nombre del último botón presionado (LAT IZQ, LAT DER, A, B, X, Y) | Figuras 8.13, 8.14 y 8.15 |
-| Giro | La OLED muestra el valor de giro (en las fotos, −32767 a tope a la izquierda) | Figuras 8.11 y 8.12 |
+| Emparejamiento Bluetooth | "Volante Juan" aparece en el celular y se vincula | Figura 8.34 |
+| LED de estado | Verde = conectado; rojo = esperando conexión | Figuras 8.34 y 8.35 |
+| OLED | Muestra el giro, el estado del BT y el último botón; texto derecho (corregido con `setRotation(2)`) | Figuras 8.34–8.38 |
+| Botones | La OLED muestra el nombre del último botón presionado (LAT IZQ, LAT DER, A, B, X, Y) | Figuras 8.36, 8.37 y 8.38 |
+| Giro | La OLED muestra el valor de giro (en las fotos, −32767 a tope a la izquierda) | Figuras 8.34 y 8.35 |
 
 ![Placa encendida y conectada por Bluetooth](img/imagenes_proyecto_final/Imagen1.jpg)
-*Figura 8.11: Placa encendida y conectada por Bluetooth: LED verde encendido y OLED con "BT: conectado".*
+*Figura 8.34: Placa encendida y conectada por Bluetooth: LED verde encendido y OLED con "BT: conectado".*
 
 ![LED rojo, sin conexión Bluetooth](img/imagenes_proyecto_final/Imagen2.jpg)
-*Figura 8.12: Sin conexión, el LED rojo está encendido y la OLED muestra "BT: esperando...".*
+*Figura 8.35: Sin conexión, el LED rojo está encendido y la OLED muestra "BT: esperando...".*
 
 ![La OLED muestra el último botón presionado: A](img/imagenes_proyecto_final/Imagen3.jpg)
-*Figura 8.13: La OLED muestra el nombre del último botón presionado (en la foto: A).*
+*Figura 8.36: La OLED muestra el nombre del último botón presionado (en la foto: A).*
 
 ![La OLED muestra el último botón presionado: B](img/imagenes_proyecto_final/Imagen4.jpg)
-*Figura 8.14: La OLED muestra el nombre del último botón presionado (en la foto: B).*
+*Figura 8.37: La OLED muestra el nombre del último botón presionado (en la foto: B).*
 
 ![La OLED muestra el último botón presionado: Y](img/imagenes_proyecto_final/Imagen5.jpg)
-*Figura 8.15: La OLED muestra el nombre del último botón presionado (en la foto: Y).*
+*Figura 8.38: La OLED muestra el nombre del último botón presionado (en la foto: Y).*
 
 ![Volante Juan vinculado en el Bluetooth del celular](img/imagenes_proyecto_final/Imagen6.jpg)
-*Figura 8.16: "Volante Juan" vinculado en el Bluetooth del celular.*
+*Figura 8.39: "Volante Juan" vinculado en el Bluetooth del celular.*
 
 !!! warning "Pruebas pendientes"
     * **Prueba en `joy.cpl` (Windows):** confirmar que cada botón SW1–SW6 enciende su número de botón (1–6) en el gamepad. El orden SW → botón es el del esquemático de Altium (Paso 1); la prueba en `joy.cpl` es la que confirma el número de cada botón.
     * **Documentación del potenciómetro:** calibración y pruebas de giro detalladas (se agregarán después).
+
+---
+
+## Descargas
+
+Todo lo necesario para replicar el proyecto:
+
+* **[Proyecto_Altium_Volante_Gamer.zip](recursos/archivos/Proyecto_Altium_Volante_Gamer.zip)** — el proyecto completo de Altium: esquemático (`Bolante esquematic final.SchDoc`), PCB (`Volante final pcb.PcbDoc`), archivos Gerber, BOM y reporte del DRC.
+* **[JLCPCB.rul](recursos/archivos/JLCPCB.rul)** — las reglas de diseño de JLCPCB para Altium: clearance, ancho de pistas, vías y máscara de soldadura. Impórtalas antes de mandar a fabricar (ver el Paso 3).
+* **[Volante_BLE_con_botones.ino](recursos/archivos/Volante_BLE_con_botones.ino)** — el firmware v3 para el ESP32 (ver el Paso 6).
 
 ---
 
