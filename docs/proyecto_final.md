@@ -562,7 +562,7 @@ void loop() {
 ![El volante en uso, jugando en el celular](img/imagenes_proyecto_final/Volante_jugando_celular.jpg)
 *Figura 8.41: El volante en uso, jugando una carrera en el celular: el auto va a 212 km/h y el LED verde confirma que sigue conectado por Bluetooth.*
 
-<video controls width="100%" src="img/imagenes_proyecto_final/Volante_jugando.mp4"></video>
+<video controls width="100%" src="../img/imagenes_proyecto_final/Volante_jugando.mp4"></video>
 *Video: el volante en uso, jugando una carrera en el celular (50 s).*
 
 !!! warning "Pruebas pendientes"
